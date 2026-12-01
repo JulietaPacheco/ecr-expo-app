@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Postulaciones ECR",
+    "slug": "ecr-postulaciones",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/icon.png",
+    "scheme": "ecrpostulaciones",
+    "userInterfaceStyle": "light",
+    "description": "CRM personal para hacer seguimiento de tus postulaciones laborales, CVs enviados y entrevistas.",
+    "ios": {
+      "bundleIdentifier": "com.ecracademy.postulaciones",
+      "supportsTablet": true,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "com.ecracademy.postulaciones",
+      "adaptiveIcon": {
+        "backgroundColor": "#44344D",
+        "foregroundImage": "./assets/images/android-icon-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "Postulaciones ECR",
+      "shortName": "Postulaciones",
+      "themeColor": "#44344D",
+      "backgroundColor": "#F6F3EF"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#44344D",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 120
+        }
+      ],
+      "expo-font"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
