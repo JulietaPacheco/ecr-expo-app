@@ -6,6 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Colors, Fonts, Radius, Space } from '@/constants/theme';
+import { openFeedback } from '@/lib/feedback';
 import { IconName, useIsDesktop } from './ui';
 
 type NavItem = { href: string; label: string; short: string; icon: IconName; iconActive: IconName };
@@ -57,6 +58,12 @@ export function Shell({ children }: { children: ReactNode }) {
             })}
           </View>
           <View style={{ flex: 1 }} />
+          <Pressable
+            onPress={openFeedback}
+            style={({ hovered }: { pressed: boolean; hovered?: boolean }) => [styles.navItem, hovered && { backgroundColor: 'rgba(255,255,255,0.05)' }, { marginBottom: Space.md }]}>
+            <Ionicons name="chatbubble-ellipses-outline" size={19} color={Colors.accent} />
+            <Text style={[styles.navText, { color: Colors.sidebarText }]}>Enviar comentarios</Text>
+          </Pressable>
           <Text style={styles.sidebarFoot}>Tus datos se guardan solo en este dispositivo.</Text>
         </View>
         <View style={{ flex: 1 }}>{children}</View>
@@ -70,6 +77,9 @@ export function Shell({ children }: { children: ReactNode }) {
       <View style={styles.topBar}>
         <Brand compact />
         <View style={{ flex: 1 }} />
+        <Pressable onPress={openFeedback} hitSlop={10} accessibilityLabel="Enviar comentarios" style={{ marginRight: 18 }}>
+          <Ionicons name="chatbubble-ellipses-outline" size={22} color={Colors.accent} />
+        </Pressable>
         <Pressable onPress={() => router.navigate('/ajustes')} hitSlop={10} accessibilityLabel="Ajustes">
           <Ionicons name={isActive(pathname, '/ajustes') ? 'settings' : 'settings-outline'} size={22} color={Colors.sidebarText} />
         </Pressable>

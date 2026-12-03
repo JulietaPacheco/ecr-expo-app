@@ -3,6 +3,7 @@ import { Platform, View } from 'react-native';
 import { Button, Card, confirmAction, H2, Muted, notify, PageHeader, Row, Screen } from '@/components/ui';
 import { applicationsToCSV } from '@/lib/csv';
 import { today } from '@/lib/dates';
+import { APP_VERSION, FEEDBACK_EMAIL, openFeedback } from '@/lib/feedback';
 import { exportTextFile, pickTextFile } from '@/lib/files';
 import { useStore } from '@/store/useStore';
 import type { BackupFile } from '@/types';
@@ -48,6 +49,17 @@ export default function Settings() {
     <Screen style={{ maxWidth: 820 }}>
       <PageHeader title="Ajustes y respaldo" subtitle={`${apps.length} postulaciones · ${cvs.length} CVs guardados`} />
 
+      <Card style={{ borderColor: '#F5C638', backgroundColor: '#FFFBEE' }}>
+        <H2>¿Nos ayudás a mejorarla? 💬</H2>
+        <Muted>
+          Esta app está en etapa de prueba. Contanos qué te gustó, qué no funcionó o qué te gustaría que tuviera. Se abre tu correo con un mensaje listo para completar.
+        </Muted>
+        <Row wrap style={{ marginTop: 6 }}>
+          <Button title="Enviar comentarios" icon="chatbubble-ellipses-outline" variant="accent" onPress={openFeedback} />
+        </Row>
+        <Muted style={{ fontSize: 12 }}>Si no se abre tu correo, escribinos a {FEEDBACK_EMAIL}</Muted>
+      </Card>
+
       <Card>
         <H2>Tus datos</H2>
         <Muted>
@@ -85,7 +97,7 @@ export default function Settings() {
         </View>
       </Card>
 
-      <Muted style={{ textAlign: 'center', fontSize: 12 }}>Postulaciones · ECR Academy · v1.0.0</Muted>
+      <Muted style={{ textAlign: 'center', fontSize: 12 }}>Postulaciones · ECR Academy · v{APP_VERSION}</Muted>
     </Screen>
   );
 }
