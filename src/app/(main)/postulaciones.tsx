@@ -4,9 +4,9 @@ import { View } from 'react-native';
 
 import { ApplicationCard } from '@/components/application-card';
 import { Button, Card, Chip, Empty, Field, Muted, PageHeader, Row, Screen, useIsDesktop } from '@/components/ui';
-import { STATUS, STATUS_ORDER } from '@/constants/catalog';
+import { CLINICAL_ROLES, STATUS, STATUS_ORDER } from '@/constants/catalog';
 import { useStore } from '@/store/useStore';
-import type { Status } from '@/types';
+import type { ClinicalRole, Status } from '@/types';
 
 type Sort = 'reciente' | 'fecha' | 'seguimiento' | 'empresa';
 const SORTS: { value: Sort; label: string }[] = [
@@ -23,6 +23,7 @@ export default function ApplicationsList() {
   const [q, setQ] = useState('');
   const [status, setStatus] = useState<Status | 'activas' | 'todas'>('activas');
   const [cvId, setCvId] = useState<string | undefined>();
+  const [clinicalRole, setClinicalRole] = useState<ClinicalRole | undefined>();
   const [sort, setSort] = useState<Sort>('reciente');
 
   const filtered = useMemo(() => {
@@ -31,6 +32,7 @@ export default function ApplicationsList() {
       if (status === 'activas' && (STATUS[a.status].closed || a.status === 'rechazada')) return false;
       if (status !== 'activas' && status !== 'todas' && a.status !== status) return false;
       if (cvId && a.cvId !== cvId) return false;
+      if (clinicalRole && a.clinicalRole !== clinicalRole) return false;
       if (!term) return true;
       return [a.company, a.role, a.location, a.notes, a.contactName].some((f) => f?.toLowerCase().includes(term));
     });
@@ -47,7 +49,7 @@ export default function ApplicationsList() {
       }
     });
     return list;
-  }, [apps, q, status, cvId, sort]);
+  }, [apps, q, status, cvId, clinicalRole, sort]);
 
   const count = (s: Status) => apps.filter((a) => a.status === s).length;
 
@@ -79,11 +81,26 @@ export default function ApplicationsList() {
           <Chip key={s.value} label={s.label} selected={sort === s.value} onPress={() => setSort(s.value)} />
         ))}
       </Row>
+      <Row wrap style={{ gap: 6 }}>
+        <Muted style={{ fontSize: 13 }}>Rol:</Muted>
+        {(Object.keys(CLINICAL_ROLES) as ClinicalRole[]).map((r) => {
+          const n = apps.filter((a) => a.clinicalRole === r).length;
+          return (
+            <Chip
+              key={r}
+              label={n ? `${CLINICAL_ROLES[r]} (${n})` : CLINICAL_ROLES[r]}
+              icon="stethoscope"
+              selected={clinicalRole === r}
+              onPress={() => setClinicalRole(clinicalRole === r ? undefined : r)}
+            />
+          );
+        })}
+      </Row>
       {cvs.length > 0 && (
         <Row wrap style={{ gap: 6 }}>
           <Muted style={{ fontSize: 13 }}>CV enviado:</Muted>
           {cvs.map((c) => (
-            <Chip key={c.id} label={c.name} icon="document-text-outline" selected={cvId === c.id} onPress={() => setCvId(cvId === c.id ? undefined : c.id)} />
+            <Chip key={c.id} label={c.name} icon="file-text" selected={cvId === c.id} onPress={() => setCvId(cvId === c.id ? undefined : c.id)} />
           ))}
         </Row>
       )}
@@ -91,7 +108,7 @@ export default function ApplicationsList() {
       {filtered.length === 0 ? (
         <Card>
           <Empty
-            icon="search-outline"
+            icon="search"
             title={apps.length ? 'Sin resultados' : 'Todavía no hay postulaciones'}
             text={apps.length ? 'Probá cambiando los filtros o la búsqueda.' : 'Creá tu primera postulación con el botón +.'}
           />

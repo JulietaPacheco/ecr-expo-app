@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/icon';
 import { router } from 'expo-router';
 import { Linking, View } from 'react-native';
 
@@ -24,7 +24,7 @@ export default function CVs() {
       {cvs.length === 0 ? (
         <Card>
           <Empty
-            icon="document-text-outline"
+            icon="file-text"
             title="Todavía no cargaste ningún CV"
             text="Tip: tené una versión por tipo de rol o idioma (ej. “CV CRA – Español”, “CV CTA – English”). Así sabés cuál te da mejores resultados."
             action={<Button title="Agregar mi primer CV" icon="add" onPress={() => router.push('/cv/editar')} />}
@@ -41,7 +41,7 @@ export default function CVs() {
               <Card key={cv.id} style={desktop ? { flexBasis: '48%', flexGrow: 1 } : undefined}>
                 <Row style={{ alignItems: 'flex-start', gap: 12 }}>
                   <View style={{ width: 44, height: 52, borderRadius: 6, backgroundColor: Colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-                    <Ionicons name="document-text" size={24} color={Colors.primary} />
+                    <Icon name="file-text" size={24} color={Colors.primary} />
                   </View>
                   <View style={{ flex: 1, gap: 2 }}>
                     <Body style={{ fontFamily: Fonts.bodyBold }}>{cv.name}</Body>
@@ -50,9 +50,9 @@ export default function CVs() {
                       {cv.fileName ? `📎 ${cv.fileName}` : cv.link ? '🔗 Link externo' : 'Sin archivo'} · creado {formatDate(cv.createdAt.slice(0, 10))}
                     </Muted>
                   </View>
-                  {cv.fileUri ? <IconButton icon="download-outline" label="Abrir archivo" onPress={() => openStoredFile(cv.fileUri!, cv.fileName)} /> : null}
-                  {cv.link ? <IconButton icon="open-outline" label="Abrir link" onPress={() => Linking.openURL(cv.link!)} /> : null}
-                  <IconButton icon="create-outline" label="Editar" onPress={() => router.push({ pathname: '/cv/editar', params: { id: cv.id } })} />
+                  {cv.fileUri ? <IconButton icon="download" label="Abrir archivo" onPress={() => openStoredFile(cv.fileUri!, cv.fileName)} /> : null}
+                  {cv.link ? <IconButton icon="external" label="Abrir link" onPress={() => Linking.openURL(cv.link!)} /> : null}
+                  <IconButton icon="edit" label="Editar" onPress={() => router.push({ pathname: '/cv/editar', params: { id: cv.id } })} />
                 </Row>
                 <Row wrap style={{ gap: 16, marginTop: 6 }}>
                   <Muted style={{ fontSize: 13 }}>

@@ -1,9 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { ApplicationCard } from '@/components/application-card';
+import { BackupReminder } from '@/components/backup-reminder';
+import { Icon, type IconName } from '@/components/icon';
 import { Body, Button, Card, Empty, H2, Muted, PageHeader, Row, Screen, useIsDesktop } from '@/components/ui';
 import { STATUS, STATUS_ORDER } from '@/constants/catalog';
 import { Colors, Fonts, Radius } from '@/constants/theme';
@@ -69,14 +70,14 @@ export default function Dashboard() {
         <PageHeader title="¡Hola! 👋" subtitle="Tu CRM personal de búsqueda laboral." />
         <Card>
           <Empty
-            icon="briefcase-outline"
+            icon="briefcase"
             title="Empezá a registrar tus postulaciones"
             text="Cargá cada postulación, qué CV enviaste y cuándo hacer seguimiento. También podés pegar un link de Workday/LinkedIn o un mail de la empresa y lo completamos por vos."
             action={
               <Row wrap style={{ justifyContent: 'center' }}>
                 <Button title="Nueva postulación" icon="add" onPress={() => router.push('/postulacion/editar')} />
-                <Button title="Importar link o mail" icon="cloud-download-outline" variant="outline" onPress={() => router.navigate('/importar')} />
-                <Button title="Ver datos de ejemplo" icon="sparkles-outline" variant="ghost" onPress={loadDemo} />
+                <Button title="Importar link o mail" icon="cloud-download" variant="outline" onPress={() => router.navigate('/importar')} />
+                <Button title="Ver datos de ejemplo" icon="sparkles" variant="ghost" onPress={loadDemo} />
               </Row>
             }
           />
@@ -90,21 +91,23 @@ export default function Dashboard() {
       <PageHeader
         title="Inicio"
         subtitle="Resumen de tu búsqueda laboral"
-        right={desktop ? <Button title="Importar" icon="cloud-download-outline" variant="outline" onPress={() => router.navigate('/importar')} /> : undefined}
+        right={desktop ? <Button title="Importar" icon="cloud-download" variant="outline" onPress={() => router.navigate('/importar')} /> : undefined}
       />
 
+      <BackupReminder />
+
       <View style={[styles.kpis, { flexDirection: 'row', flexWrap: 'wrap' }]}>
-        <Kpi compact={!desktop} label="Postulaciones enviadas" value={stats.total} icon="paper-plane-outline" hint={`${stats.last7} en los últimos 7 días`} />
-        <Kpi compact={!desktop} label="Procesos activos" value={stats.active} icon="pulse-outline" />
-        <Kpi compact={!desktop} label="Tasa de respuesta" value={`${stats.responseRate}%`} icon="mail-open-outline" />
-        <Kpi compact={!desktop} label="Llegaron a entrevista" value={`${stats.interviewRate}%`} icon="people-outline" hint={`${stats.offers} oferta(s)`} />
+        <Kpi compact={!desktop} label="Postulaciones enviadas" value={stats.total} icon="send" hint={`${stats.last7} en los últimos 7 días`} />
+        <Kpi compact={!desktop} label="Procesos activos" value={stats.active} icon="pulse" />
+        <Kpi compact={!desktop} label="Tasa de respuesta" value={`${stats.responseRate}%`} icon="mail-open" />
+        <Kpi compact={!desktop} label="Llegaron a entrevista" value={`${stats.interviewRate}%`} icon="people" hint={`${stats.offers} oferta(s)`} />
       </View>
 
       <View style={[styles.cols, !desktop && { flexDirection: 'column' }]}>
         <View style={{ flex: 1.3, gap: 16 }}>
           <Card>
             <Row>
-              <Ionicons name="alarm-outline" size={20} color={Colors.primary} />
+              <Icon name="alarm" size={20} color={Colors.primary} />
               <H2>Seguimientos pendientes</H2>
             </Row>
             {followUps.length === 0 ? (
@@ -173,12 +176,12 @@ export default function Dashboard() {
   );
 }
 
-function Kpi({ label, value, icon, hint, compact }: { compact?: boolean; label: string; value: string | number; icon: React.ComponentProps<typeof Ionicons>['name']; hint?: string }) {
+function Kpi({ label, value, icon, hint, compact }: { compact?: boolean; label: string; value: string | number; icon: IconName; hint?: string }) {
   return (
     <Card style={[styles.kpi, compact && { flexBasis: '45%', minWidth: 0, padding: 12 }]}>
       <Row style={{ justifyContent: 'space-between' }}>
         <Muted style={{ fontSize: 13 }}>{label}</Muted>
-        <Ionicons name={icon} size={18} color={Colors.lilacBorder} />
+        <Icon name={icon} size={18} color={Colors.lilacBorder} />
       </Row>
       <Text style={styles.kpiValue}>{value}</Text>
       {hint ? <Muted style={{ fontSize: 12 }}>{hint}</Muted> : null}

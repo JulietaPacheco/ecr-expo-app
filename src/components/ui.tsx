@@ -1,5 +1,5 @@
-import { Ionicons } from '@expo/vector-icons';
-import { ComponentProps, ReactNode } from 'react';
+import { Icon } from './icon';
+import { ReactNode } from 'react';
 import {
   Alert,
   Platform,
@@ -20,7 +20,8 @@ import { STATUS } from '@/constants/catalog';
 import { Colors, DESKTOP_BREAKPOINT, Fonts, MAX_CONTENT, Radius, shadow, Space } from '@/constants/theme';
 import type { Status } from '@/types';
 
-export type IconName = ComponentProps<typeof Ionicons>['name'];
+import type { IconName } from './icon';
+export type { IconName };
 
 export function useIsDesktop() {
   const { width } = useWindowDimensions();
@@ -147,7 +148,7 @@ export function Button({
         disabled && { opacity: 0.45 },
         style,
       ]}>
-      {icon ? <Ionicons name={icon} size={small ? 15 : 17} color={v.fg} /> : null}
+      {icon ? <Icon name={icon} size={small ? 15 : 17} color={v.fg} /> : null}
       <Text style={[styles.buttonText, small && { fontSize: 13 }, { color: v.fg }]}>{title}</Text>
     </Pressable>
   );
@@ -168,7 +169,7 @@ export function IconButton({ icon, onPress, label, color = Colors.textMuted }: {
       onPress={onPress}
       hitSlop={8}
       style={({ pressed }) => [styles.iconButton, pressed && { opacity: 0.6 }]}>
-      <Ionicons name={icon} size={18} color={color} />
+      <Icon name={icon} size={18} color={color} />
     </Pressable>
   );
 }
@@ -217,7 +218,7 @@ export function Chip({
         selected && { backgroundColor: bg ?? Colors.primary, borderColor: color ?? Colors.primary },
         pressed && { opacity: 0.7 },
       ]}>
-      {icon ? <Ionicons name={icon} size={14} color={fg} /> : null}
+      {icon ? <Icon name={icon} size={14} color={fg} /> : null}
       <Text style={[styles.chipText, { color: fg }]}>{label}</Text>
     </Pressable>
   );
@@ -269,7 +270,7 @@ export function Empty({ icon, title, text, action }: { icon: IconName; title: st
   return (
     <View style={styles.empty}>
       <View style={styles.emptyIcon}>
-        <Ionicons name={icon} size={28} color={Colors.primary} />
+        <Icon name={icon} size={28} color={Colors.primary} />
       </View>
       <H2 style={{ textAlign: 'center' }}>{title}</H2>
       {text ? <Muted style={{ textAlign: 'center', maxWidth: 420 }}>{text}</Muted> : null}

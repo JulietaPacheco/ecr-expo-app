@@ -1,5 +1,4 @@
-import { LibreBaskerville_700Bold } from '@expo-google-fonts/libre-baskerville';
-import { OpenSans_400Regular, OpenSans_600SemiBold, OpenSans_700Bold, useFonts } from '@expo-google-fonts/open-sans';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -12,10 +11,12 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    LibreBaskerville_700Bold,
-    OpenSans_400Regular,
-    OpenSans_600SemiBold,
-    OpenSans_700Bold,
+    // Bundled from assets/fonts (not node_modules) so the static web build
+    // ships them in a folder every host publishes.
+    LibreBaskerville_700Bold: require('@/assets/fonts/LibreBaskerville_700Bold.ttf'),
+    OpenSans_400Regular: require('@/assets/fonts/OpenSans_400Regular.ttf'),
+    OpenSans_600SemiBold: require('@/assets/fonts/OpenSans_600SemiBold.ttf'),
+    OpenSans_700Bold: require('@/assets/fonts/OpenSans_700Bold.ttf'),
   });
   const hydrated = useStore((s) => s.hydrated);
   const ready = (fontsLoaded || !!fontError) && hydrated;

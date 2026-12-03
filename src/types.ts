@@ -25,6 +25,9 @@ export type Source =
 
 export type Modality = 'remoto' | 'hibrido' | 'presencial';
 
+/** Clinical research role family */
+export type ClinicalRole = 'cra' | 'cta' | 'coordinador' | 'ctm' | 'data' | 'otro';
+
 export type EventType = 'creada' | 'estado' | 'nota' | 'email' | 'entrevista' | 'seguimiento';
 
 export interface AppEvent {
@@ -40,6 +43,8 @@ export interface Application {
   id: string;
   company: string;
   role: string;
+  /** Clinical research role family (optional) */
+  clinicalRole?: ClinicalRole;
   location?: string;
   modality?: Modality;
   salary?: string;

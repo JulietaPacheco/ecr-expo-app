@@ -1,9 +1,10 @@
-import { MODALITIES, SOURCES, STATUS } from '@/constants/catalog';
-import type { Application, CV, Modality, Source, Status } from '@/types';
+import { CLINICAL_ROLES, MODALITIES, SOURCES, STATUS } from '@/constants/catalog';
+import type { Application, ClinicalRole, CV, Modality, Source, Status } from '@/types';
 
 const HEADERS = [
   'Empresa',
   'Puesto',
+  'Rol',
   'Estado',
   'Fecha de postulación',
   'Fuente',
@@ -30,6 +31,7 @@ export function applicationsToCSV(apps: Application[], cvs: CV[]): string {
     [
       a.company,
       a.role,
+      a.clinicalRole ? CLINICAL_ROLES[a.clinicalRole] : '',
       STATUS[a.status].label,
       a.appliedAt,
       SOURCES[a.source],
@@ -124,6 +126,7 @@ export function csvToApplications(text: string): ImportedRow[] {
   const idx = {
     company: col('empresa', 'company', 'compania'),
     role: col('puesto', 'role', 'position', 'cargo', 'titulo', 'title'),
+    clinicalRole: header.findIndex((h) => h === 'rol' || h === 'rol clinico'),
     status: col('estado', 'status'),
     applied: col('fecha de postulacion', 'fecha', 'date', 'applied'),
     source: col('fuente', 'source', 'plataforma'),
@@ -146,6 +149,7 @@ export function csvToApplications(text: string): ImportedRow[] {
       return {
         company: company || 'Sin empresa',
         role: role || 'Sin puesto',
+        clinicalRole: findKey<ClinicalRole>(CLINICAL_ROLES, get(r, idx.clinicalRole)),
         status: findStatus(get(r, idx.status)) ?? 'postulada',
         appliedAt: toISO(get(r, idx.applied)),
         source: findKey<Source>(SOURCES, get(r, idx.source)) ?? 'otro',

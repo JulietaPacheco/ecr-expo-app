@@ -13,6 +13,10 @@ interface State {
   applications: Application[];
   cvs: CV[];
   hydrated: boolean;
+  /** ISO date-time of the last JSON export */
+  lastExportAt?: string;
+  /** ISO date until which the backup reminder stays hidden */
+  backupSnoozedUntil?: string;
 
   addApplication: (input: ApplicationInput, extraEvents?: Omit<AppEvent, 'id'>[]) => string;
   updateApplication: (id: string, patch: Partial<ApplicationInput>) => void;
@@ -29,6 +33,8 @@ interface State {
   restoreBackup: (data: BackupFile, mode: 'replace' | 'merge') => void;
   loadDemo: () => void;
   clearAll: () => void;
+  markExported: () => void;
+  snoozeBackupReminder: (days: number) => void;
 }
 
 const nowISO = () => new Date().toISOString();
@@ -181,11 +187,19 @@ export const useStore = create<State>()(
       },
 
       clearAll: () => set({ applications: [], cvs: [] }),
+
+      markExported: () => set({ lastExportAt: nowISO(), backupSnoozedUntil: undefined }),
+      snoozeBackupReminder: (days) => set({ backupSnoozedUntil: addDays(today(), days) }),
     }),
     {
       name: 'ecr-postulaciones-v1',
       storage: createJSONStorage(() => AsyncStorage),
-      partialize: (s) => ({ applications: s.applications, cvs: s.cvs }),
+      partialize: (s) => ({
+        applications: s.applications,
+        cvs: s.cvs,
+        lastExportAt: s.lastExportAt,
+        backupSnoozedUntil: s.backupSnoozedUntil,
+      }),
       onRehydrateStorage: () => () => {
         useStore.setState({ hydrated: true });
       },
@@ -223,12 +237,12 @@ function buildDemo(): { applications: Application[]; cvs: CV[] } {
   return {
     cvs: [cvA, cvB],
     applications: [
-      mk('IQVIA', 'Clinical Research Associate I', 'entrevista', 9, { cvId: cvA.id, source: 'workday', modality: 'hibrido', location: 'Buenos Aires', priority: 1 }),
-      mk('Parexel', 'Clinical Trial Assistant', 'postulada', 4, { cvId: cvB.id, source: 'workday', modality: 'remoto' }),
-      mk('Syneos Health', 'Site Activation Specialist', 'revision', 12, { cvId: cvA.id, source: 'linkedin' }),
-      mk('ICON plc', 'CTA – Start Up', 'rechazada', 20, { cvId: cvB.id, source: 'email' }),
-      mk('Fortrea', 'Data Coordinator', 'guardada', 1, { source: 'web', priority: 3 }),
-      mk('PPD', 'In-House CRA', 'prueba', 15, { cvId: cvA.id, source: 'referido', contactName: 'María G.', priority: 1 }),
+      mk('IQVIA', 'Clinical Research Associate I', 'entrevista', 9, { clinicalRole: 'cra', cvId: cvA.id, source: 'workday', modality: 'hibrido', location: 'Buenos Aires', priority: 1 }),
+      mk('Parexel', 'Clinical Trial Assistant', 'postulada', 4, { clinicalRole: 'cta', cvId: cvB.id, source: 'workday', modality: 'remoto' }),
+      mk('Syneos Health', 'Site Activation Specialist', 'revision', 12, { clinicalRole: 'otro', cvId: cvA.id, source: 'linkedin' }),
+      mk('ICON plc', 'CTA – Start Up', 'rechazada', 20, { clinicalRole: 'cta', cvId: cvB.id, source: 'email' }),
+      mk('Fortrea', 'Data Coordinator', 'guardada', 1, { clinicalRole: 'data', source: 'web', priority: 3 }),
+      mk('PPD', 'In-House CRA', 'prueba', 15, { clinicalRole: 'cra', cvId: cvA.id, source: 'referido', contactName: 'María G.', priority: 1 }),
     ],
   };
 }

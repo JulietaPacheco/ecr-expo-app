@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from './icon';
 import { Image } from 'expo-image';
 import { router, usePathname } from 'expo-router';
 import { ReactNode } from 'react';
@@ -12,12 +12,12 @@ import { IconName, useIsDesktop } from './ui';
 type NavItem = { href: string; label: string; short: string; icon: IconName; iconActive: IconName };
 
 export const NAV: NavItem[] = [
-  { href: '/', label: 'Inicio', short: 'Inicio', icon: 'home-outline', iconActive: 'home' },
-  { href: '/postulaciones', label: 'Postulaciones', short: 'Lista', icon: 'list-outline', iconActive: 'list' },
-  { href: '/tablero', label: 'Tablero', short: 'Tablero', icon: 'albums-outline', iconActive: 'albums' },
-  { href: '/cvs', label: 'Mis CVs', short: 'CVs', icon: 'document-text-outline', iconActive: 'document-text' },
-  { href: '/importar', label: 'Importar', short: 'Importar', icon: 'cloud-download-outline', iconActive: 'cloud-download' },
-  { href: '/ajustes', label: 'Ajustes y respaldo', short: 'Ajustes', icon: 'settings-outline', iconActive: 'settings' },
+  { href: '/', label: 'Inicio', short: 'Inicio', icon: 'home', iconActive: 'home' },
+  { href: '/postulaciones', label: 'Postulaciones', short: 'Lista', icon: 'list', iconActive: 'list' },
+  { href: '/tablero', label: 'Tablero', short: 'Tablero', icon: 'board', iconActive: 'board' },
+  { href: '/cvs', label: 'Mis CVs', short: 'CVs', icon: 'file-text', iconActive: 'file-text' },
+  { href: '/importar', label: 'Importar', short: 'Importar', icon: 'cloud-download', iconActive: 'cloud-download' },
+  { href: '/ajustes', label: 'Ajustes y respaldo', short: 'Ajustes', icon: 'settings', iconActive: 'settings' },
 ];
 
 function isActive(pathname: string, href: string) {
@@ -36,7 +36,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Pressable
             onPress={() => router.push('/postulacion/editar')}
             style={({ pressed, hovered }: { pressed: boolean; hovered?: boolean }) => [styles.newBtn, (hovered || pressed) && { opacity: 0.9 }]}>
-            <Ionicons name="add" size={18} color={Colors.accentText} />
+            <Icon name="add" size={18} color={Colors.accentText} />
             <Text style={styles.newBtnText}>Nueva postulación</Text>
           </Pressable>
           <View style={{ gap: 2, marginTop: Space.md }}>
@@ -51,7 +51,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     active && styles.navItemActive,
                     hovered && !active && { backgroundColor: 'rgba(255,255,255,0.05)' },
                   ]}>
-                  <Ionicons name={active ? item.iconActive : item.icon} size={19} color={active ? Colors.accent : Colors.sidebarMuted} />
+                  <Icon name={active ? item.iconActive : item.icon} size={19} color={active ? Colors.accent : Colors.sidebarMuted} />
                   <Text style={[styles.navText, active && { color: Colors.sidebarText, fontFamily: Fonts.bodySemi }]}>{item.label}</Text>
                 </Pressable>
               );
@@ -61,7 +61,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Pressable
             onPress={openFeedback}
             style={({ hovered }: { pressed: boolean; hovered?: boolean }) => [styles.navItem, hovered && { backgroundColor: 'rgba(255,255,255,0.05)' }, { marginBottom: Space.md }]}>
-            <Ionicons name="chatbubble-ellipses-outline" size={19} color={Colors.accent} />
+            <Icon name="feedback" size={19} color={Colors.accent} />
             <Text style={[styles.navText, { color: Colors.sidebarText }]}>Enviar comentarios</Text>
           </Pressable>
           <Text style={styles.sidebarFoot}>Tus datos se guardan solo en este dispositivo.</Text>
@@ -78,10 +78,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <Brand compact />
         <View style={{ flex: 1 }} />
         <Pressable onPress={openFeedback} hitSlop={10} accessibilityLabel="Enviar comentarios" style={{ marginRight: 18 }}>
-          <Ionicons name="chatbubble-ellipses-outline" size={22} color={Colors.accent} />
+          <Icon name="feedback" size={22} color={Colors.accent} />
         </Pressable>
         <Pressable onPress={() => router.navigate('/ajustes')} hitSlop={10} accessibilityLabel="Ajustes">
-          <Ionicons name={isActive(pathname, '/ajustes') ? 'settings' : 'settings-outline'} size={22} color={Colors.sidebarText} />
+          <Icon name={isActive(pathname, '/ajustes') ? 'settings' : 'settings'} size={22} color={Colors.sidebarText} />
         </Pressable>
       </View>
       <View style={{ flex: 1 }}>{children}</View>
@@ -89,7 +89,7 @@ export function Shell({ children }: { children: ReactNode }) {
         onPress={() => router.push('/postulacion/editar')}
         accessibilityLabel="Nueva postulación"
         style={({ pressed }) => [styles.fab, pressed && { transform: [{ scale: 0.96 }] }]}>
-        <Ionicons name="add" size={28} color={Colors.accentText} />
+        <Icon name="add" size={28} color={Colors.accentText} />
       </Pressable>
       <SafeAreaView edges={['bottom']} style={styles.bottomBar}>
         <View style={styles.bottomInner}>
@@ -97,7 +97,7 @@ export function Shell({ children }: { children: ReactNode }) {
             const active = isActive(pathname, item.href);
             return (
               <Pressable key={item.href} onPress={() => router.navigate(item.href as never)} style={styles.tab}>
-                <Ionicons name={active ? item.iconActive : item.icon} size={22} color={active ? Colors.primary : Colors.textMuted} />
+                <Icon name={active ? item.iconActive : item.icon} size={22} color={active ? Colors.primary : Colors.textMuted} />
                 <Text style={[styles.tabText, active && { color: Colors.primary, fontFamily: Fonts.bodyBold }]}>{item.short}</Text>
               </Pressable>
             );

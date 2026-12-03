@@ -1,4 +1,5 @@
-import type { EventType, Modality, Source, Status } from '@/types';
+import type { IconName } from '@/components/icon';
+import type { ClinicalRole, EventType, Modality, Source, Status } from '@/types';
 
 export interface StatusInfo {
   label: string;
@@ -64,13 +65,22 @@ export const MODALITIES: Record<Modality, string> = {
   presencial: 'Presencial',
 };
 
-export const EVENT_TYPES: Record<EventType, { label: string; icon: string }> = {
-  creada: { label: 'Creada', icon: 'add-circle-outline' },
-  estado: { label: 'Cambio de estado', icon: 'swap-horizontal' },
-  nota: { label: 'Nota', icon: 'document-text-outline' },
-  email: { label: 'Email', icon: 'mail-outline' },
-  entrevista: { label: 'Entrevista', icon: 'people-outline' },
-  seguimiento: { label: 'Seguimiento', icon: 'paper-plane-outline' },
+export const EVENT_TYPES: Record<EventType, { label: string; icon: IconName }> = {
+  creada: { label: 'Creada', icon: 'add-circle' },
+  estado: { label: 'Cambio de estado', icon: 'swap' },
+  nota: { label: 'Nota', icon: 'file-text' },
+  email: { label: 'Email', icon: 'mail' },
+  entrevista: { label: 'Entrevista', icon: 'people' },
+  seguimiento: { label: 'Seguimiento', icon: 'send' },
+};
+
+export const CLINICAL_ROLES: Record<ClinicalRole, string> = {
+  cra: 'CRA',
+  cta: 'CTA',
+  coordinador: 'Coordinador/a de estudios',
+  ctm: 'CTM / Project Manager',
+  data: 'Data',
+  otro: 'Otro',
 };
 
 export const PRIORITIES: Record<1 | 2 | 3, string> = { 1: 'Alta', 2: 'Media', 3: 'Baja' };
