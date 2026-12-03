@@ -31,11 +31,16 @@ export const Colors = {
   sidebarMuted: '#A99CB3',
 };
 
+/** On web, add system fallbacks so text never drops to the browser default (Times). */
+const withFallback = (name: string, fallback: string) =>
+  Platform.OS === 'web' ? `${name}, ${fallback}` : name;
+const SANS = 'system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif';
+
 export const Fonts = {
-  heading: 'LibreBaskerville_700Bold',
-  body: 'OpenSans_400Regular',
-  bodySemi: 'OpenSans_600SemiBold',
-  bodyBold: 'OpenSans_700Bold',
+  heading: withFallback('LibreBaskerville_700Bold', 'Georgia, "Times New Roman", serif'),
+  body: withFallback('OpenSans_400Regular', SANS),
+  bodySemi: withFallback('OpenSans_600SemiBold', SANS),
+  bodyBold: withFallback('OpenSans_700Bold', SANS),
 };
 
 export const Radius = { sm: 8, md: 12, lg: 16, pill: 999 };

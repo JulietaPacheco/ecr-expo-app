@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from './icon';
 import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { SOURCES, STATUS } from '@/constants/catalog';
+import { CLINICAL_ROLES, SOURCES, STATUS } from '@/constants/catalog';
 import { Colors, Fonts } from '@/constants/theme';
 import { daysFrom, formatDate, relativeDays } from '@/lib/dates';
 import { useStore } from '@/store/useStore';
@@ -33,7 +33,7 @@ export function FollowUpTag({ date }: { date?: string }) {
   const color = overdue ? Colors.danger : soon ? '#A36A00' : Colors.textMuted;
   return (
     <Row style={{ gap: 4 }}>
-      <Ionicons name="alarm-outline" size={13} color={color} />
+      <Icon name="alarm" size={13} color={color} />
       <Text style={{ fontFamily: Fonts.bodySemi, fontSize: 12, color }}>
         Seguimiento {relativeDays(date)}
       </Text>
@@ -58,15 +58,20 @@ export function ApplicationCard({ app, compact }: { app: Application; compact?: 
           </Text>
         </View>
         {!compact && <StatusBadge status={app.status} />}
-        {app.priority === 1 && <Ionicons name="star" size={15} color={Colors.accent} />}
+        {app.priority === 1 && <Icon name="star" filled size={15} color={Colors.accent} />}
       </Row>
       <Row wrap style={{ gap: 12, marginTop: 4 }}>
         {compact && <StatusBadge status={app.status} small />}
+        {app.clinicalRole ? (
+          <View style={styles.roleTag}>
+            <Text style={styles.roleText}>{CLINICAL_ROLES[app.clinicalRole]}</Text>
+          </View>
+        ) : null}
         {app.appliedAt ? <Muted style={styles.meta}>{formatDate(app.appliedAt)}</Muted> : null}
         {!compact && <Muted style={styles.meta}>{SOURCES[app.source]}</Muted>}
         {cv ? (
           <Row style={{ gap: 4 }}>
-            <Ionicons name="document-attach-outline" size={13} color={Colors.textMuted} />
+            <Icon name="attach" size={13} color={Colors.textMuted} />
             <Muted style={styles.meta} numberOfLines={1}>
               {cv.name}
             </Muted>
@@ -80,8 +85,10 @@ export function ApplicationCard({ app, compact }: { app: Application; compact?: 
 
 const styles = StyleSheet.create({
   avatar: { alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: '#fff', fontFamily: 'OpenSans_700Bold' },
+  avatarText: { color: '#fff', fontFamily: Fonts.bodyBold },
   role: { fontFamily: Fonts.bodyBold, fontSize: 15, color: Colors.text },
   company: { fontFamily: Fonts.body, fontSize: 13, color: Colors.textMuted },
   meta: { fontSize: 12 },
+  roleTag: { backgroundColor: Colors.surfaceAlt, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2 },
+  roleText: { fontFamily: Fonts.bodySemi, fontSize: 11, color: Colors.primary },
 });

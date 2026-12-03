@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/icon';
 import * as Clipboard from 'expo-clipboard';
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
@@ -21,9 +21,9 @@ export default function ImportScreen() {
     <Screen>
       <PageHeader title="Importar" subtitle="Cargá postulaciones desde un link de la oferta, un mail de la empresa o una planilla." />
       <Row wrap style={{ gap: 6 }}>
-        <Chip label="Link de la oferta" icon="link-outline" selected={tab === 'link'} onPress={() => setTab('link')} />
-        <Chip label="Mail de la empresa" icon="mail-outline" selected={tab === 'mail'} onPress={() => setTab('mail')} />
-        <Chip label="Planilla CSV / Excel" icon="grid-outline" selected={tab === 'csv'} onPress={() => setTab('csv')} />
+        <Chip label="Link de la oferta" icon="link" selected={tab === 'link'} onPress={() => setTab('link')} />
+        <Chip label="Mail de la empresa" icon="mail" selected={tab === 'mail'} onPress={() => setTab('mail')} />
+        <Chip label="Planilla CSV / Excel" icon="grid" selected={tab === 'csv'} onPress={() => setTab('csv')} />
       </Row>
       <View style={{ flexDirection: desktop ? 'row' : 'column', gap: 16, alignItems: 'flex-start' }}>
         <View style={{ flex: 1.4, width: desktop ? undefined : '100%' }}>
@@ -59,7 +59,7 @@ function LinkImport() {
         keyboardType="url"
       />
       <Row>
-        <Button small variant="outline" title="Pegar del portapapeles" icon="clipboard-outline" onPress={paste} />
+        <Button small variant="outline" title="Pegar del portapapeles" icon="clipboard" onPress={paste} />
       </Row>
       {parsed && (
         <View style={{ backgroundColor: Colors.surfaceAlt, borderRadius: Radius.md, padding: 12, gap: 6 }}>
@@ -153,7 +153,7 @@ function MailImport() {
       </Muted>
       <Field multiline value={text} onChangeText={setText} placeholder={'De: …\nAsunto: …\n\nCuerpo del mail…'} />
       <Row wrap>
-        <Button title="Analizar mail" icon="sparkles-outline" onPress={analyze} disabled={!text.trim()} />
+        <Button title="Analizar mail" icon="sparkles" onPress={analyze} disabled={!text.trim()} />
         <Button small variant="ghost" title="Probar con un ejemplo" onPress={() => setText(SAMPLE_MAIL)} />
       </Row>
       {result && (
@@ -226,7 +226,7 @@ function CsvImport() {
         Si ya llevabas tus postulaciones en Excel o Google Sheets, exportalas como CSV. Reconocemos columnas como Empresa, Puesto, Estado, Fecha, Fuente, Link, Contacto y Notas (en español o inglés).
       </Muted>
       <Row wrap>
-        <Button title="Elegir archivo CSV" icon="document-outline" variant="outline" onPress={pick} />
+        <Button title="Elegir archivo CSV" icon="file" variant="outline" onPress={pick} />
       </Row>
       <Field
         multiline
@@ -246,7 +246,7 @@ function CsvImport() {
             </Muted>
           ))}
           {rows.length > 5 && <Muted style={{ fontSize: 12 }}>y {rows.length - 5} más…</Muted>}
-          <Button title={`Importar ${rows.length}`} icon="cloud-download-outline" onPress={doImport} disabled={!rows.length} style={{ alignSelf: 'flex-start' }} />
+          <Button title={`Importar ${rows.length}`} icon="cloud-download" onPress={doImport} disabled={!rows.length} style={{ alignSelf: 'flex-start' }} />
         </View>
       )}
     </Card>
@@ -256,19 +256,19 @@ function CsvImport() {
 /* ---------------- Integrations roadmap ---------------- */
 
 function Integrations() {
-  const items: { icon: React.ComponentProps<typeof Ionicons>['name']; title: string; status: string; text: string; ready: boolean }[] = [
-    { icon: 'link-outline', title: 'Links de Workday / LinkedIn', status: 'Disponible', text: 'Pegá el link y completamos empresa, puesto y fuente.', ready: true },
-    { icon: 'mail-outline', title: 'Mails (copiar y pegar)', status: 'Disponible', text: 'Detecta confirmaciones, entrevistas, pruebas, ofertas y rechazos.', ready: true },
-    { icon: 'grid-outline', title: 'Excel / Google Sheets (CSV)', status: 'Disponible', text: 'Importá y exportá tu historial completo.', ready: true },
+  const items: { icon: IconName; title: string; status: string; text: string; ready: boolean }[] = [
+    { icon: 'link', title: 'Links de Workday / LinkedIn', status: 'Disponible', text: 'Pegá el link y completamos empresa, puesto y fuente.', ready: true },
+    { icon: 'mail', title: 'Mails (copiar y pegar)', status: 'Disponible', text: 'Detecta confirmaciones, entrevistas, pruebas, ofertas y rechazos.', ready: true },
+    { icon: 'grid', title: 'Excel / Google Sheets (CSV)', status: 'Disponible', text: 'Importá y exportá tu historial completo.', ready: true },
     {
-      icon: 'logo-google',
+      icon: 'email',
       title: 'Conexión directa con Gmail / Outlook',
       status: 'Próximamente',
       text: 'Leer automáticamente los mails de recruiters. Requiere un backend con OAuth y la verificación de Google/Microsoft.',
       ready: false,
     },
     {
-      icon: 'briefcase-outline',
+      icon: 'briefcase',
       title: 'Sincronizar cuenta de Workday',
       status: 'No disponible',
       text: 'Workday no ofrece una API pública para candidatos; cada empresa tiene su propio portal. Por eso usamos el link de la oferta y los mails de confirmación.',
@@ -281,7 +281,7 @@ function Integrations() {
       <View style={{ gap: 12, marginTop: 4 }}>
         {items.map((it) => (
           <Row key={it.title} style={{ alignItems: 'flex-start', gap: 10 }}>
-            <Ionicons name={it.icon} size={20} color={it.ready ? Colors.primary : Colors.textMuted} />
+            <Icon name={it.icon} size={20} color={it.ready ? Colors.primary : Colors.textMuted} />
             <View style={{ flex: 1, gap: 2 }}>
               <Row wrap style={{ gap: 6 }}>
                 <Body style={{ fontFamily: Fonts.bodySemi, fontSize: 14 }}>{it.title}</Body>

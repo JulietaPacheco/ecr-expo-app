@@ -37,10 +37,12 @@ npm run lint
 ### Escritorio
 
 ```bash
-npm run build:web  # genera /dist (sitio estático, SPA)
+npm run build:web  # genera /dist (sitio estático, SPA) y lo deja listo para Netlify
 ```
 
 Podés subir `dist/` a cualquier hosting estático (Netlify, Vercel, Cloudflare Pages, EAS Hosting) y configurar que todas las rutas apunten a `index.html`.
+
+Usá siempre `npm run build:web` y no `npx expo export` directo. El script `scripts/fix-web-build.js` mueve los archivos que Expo deja en `dist/assets/node_modules/` a `dist/assets/vendor/`: Netlify no publica carpetas llamadas `node_modules`, y sin ese paso no cargan las imágenes ni las fuentes. Los íconos son SVG (lucide) y las fuentes están en `assets/fonts`.
 
 **Publicar en Netlify:** creá una cuenta gratis (sin cuenta, Netlify borra el sitio al rato), corré `npm run build:web` y arrastrá la carpeta `dist` a https://app.netlify.com/drop. El archivo `public/_redirects` ya viene incluido, así que recargar páginas como `/tablero` funciona sin "Page not found". Para actualizar el sitio, volvé a generar `dist` y arrastrala en **Deploys**.
 

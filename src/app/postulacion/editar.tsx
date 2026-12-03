@@ -4,12 +4,12 @@ import { Switch, View } from 'react-native';
 
 import { DateField } from '@/components/date-field';
 import { Button, Card, ChipSelect, Field, H2, Muted, Row, Screen, useIsDesktop } from '@/components/ui';
-import { MODALITIES, PRIORITIES, SOURCES, STATUS, STATUS_ORDER } from '@/constants/catalog';
+import { CLINICAL_ROLES, MODALITIES, PRIORITIES, SOURCES, STATUS, STATUS_ORDER } from '@/constants/catalog';
 import { Colors } from '@/constants/theme';
 import { isValidISODate, today } from '@/lib/dates';
 import { parseJobUrl } from '@/lib/parsers';
 import { ApplicationInput, suggestedFollowUp, useStore } from '@/store/useStore';
-import type { AppEvent, Modality, Source, Status } from '@/types';
+import type { AppEvent, ClinicalRole, Modality, Source, Status } from '@/types';
 
 type Params = {
   id?: string;
@@ -37,6 +37,7 @@ export default function EditApplication() {
   const [form, setForm] = useState<ApplicationInput>(() => ({
     company: existing?.company ?? params.company ?? '',
     role: existing?.role ?? params.role ?? '',
+    clinicalRole: existing?.clinicalRole,
     location: existing?.location,
     modality: existing?.modality,
     salary: existing?.salary,
@@ -128,6 +129,13 @@ export default function EditApplication() {
           <Field style={half} label="Ubicación" value={form.location ?? ''} onChangeText={(t) => set('location', t)} placeholder="Ciudad / país" />
           <Field style={half} label="Salario / rango" value={form.salary ?? ''} onChangeText={(t) => set('salary', t)} placeholder="Opcional" />
         </View>
+        <ChipSelect<ClinicalRole>
+          label="Rol (investigación clínica)"
+          allowEmpty
+          value={form.clinicalRole}
+          onChange={(v) => set('clinicalRole', v)}
+          options={(Object.keys(CLINICAL_ROLES) as ClinicalRole[]).map((r) => ({ value: r, label: CLINICAL_ROLES[r] }))}
+        />
         <ChipSelect<Modality>
           label="Modalidad"
           allowEmpty
@@ -229,7 +237,7 @@ export default function EditApplication() {
 
       <Row style={{ justifyContent: 'flex-end' }}>
         <Button title="Cancelar" variant="outline" onPress={() => router.back()} />
-        <Button title={existing ? 'Guardar cambios' : 'Crear postulación'} icon="checkmark" onPress={save} />
+        <Button title={existing ? 'Guardar cambios' : 'Crear postulación'} icon="check" onPress={save} />
       </Row>
     </Screen>
   );

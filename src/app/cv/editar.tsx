@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/icon';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Body, Button, Card, ChipSelect, confirmAction, Field, Muted, notify, Row, Screen } from '@/components/ui';
-import { Colors, Radius } from '@/constants/theme';
+import { Colors, Fonts, Radius } from '@/constants/theme';
 import { pickAndStoreCV } from '@/lib/files';
 import { useStore } from '@/store/useStore';
 
@@ -78,10 +78,10 @@ export default function EditCV() {
         <ChipSelect<string> label="Idioma" value={language} onChange={setLanguage} allowEmpty options={LANGS.map((l) => ({ value: l, label: l }))} />
       </Card>
       <Card>
-        <Body style={{ fontFamily: 'OpenSans_600SemiBold' }}>Archivo</Body>
+        <Body style={{ fontFamily: Fonts.bodySemi }}>Archivo</Body>
         {file.name ? (
           <Row style={{ backgroundColor: Colors.surfaceAlt, padding: 12, borderRadius: Radius.md }}>
-            <Ionicons name="document-attach" size={22} color={Colors.primary} />
+            <Icon name="attach" size={22} color={Colors.primary} />
             <Body style={{ flex: 1 }} numberOfLines={1}>
               {file.name}
             </Body>
@@ -102,10 +102,10 @@ export default function EditCV() {
         <Field label="Notas" multiline placeholder="Qué cambia en esta versión, palabras clave usadas…" value={notes} onChangeText={setNotes} />
       </Card>
       <Row style={{ justifyContent: 'space-between' }}>
-        <View>{existing ? <Button title="Eliminar" icon="trash-outline" variant="danger" onPress={remove} /> : null}</View>
+        <View>{existing ? <Button title="Eliminar" icon="trash" variant="danger" onPress={remove} /> : null}</View>
         <Row>
           <Button title="Cancelar" variant="outline" onPress={() => router.back()} />
-          <Button title="Guardar" icon="checkmark" onPress={save} />
+          <Button title="Guardar" icon="check" onPress={save} />
         </Row>
       </Row>
     </Screen>

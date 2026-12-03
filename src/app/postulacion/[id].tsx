@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/icon';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Linking, StyleSheet, Text, View } from 'react-native';
@@ -23,7 +23,7 @@ import {
   StatusBadge,
   useIsDesktop,
 } from '@/components/ui';
-import { EVENT_TYPES, MODALITIES, PRIORITIES, SOURCES, STATUS, STATUS_ORDER } from '@/constants/catalog';
+import { CLINICAL_ROLES, EVENT_TYPES, MODALITIES, PRIORITIES, SOURCES, STATUS, STATUS_ORDER } from '@/constants/catalog';
 import { Colors, Fonts, Radius } from '@/constants/theme';
 import { formatDate, formatDateTime, relativeDays } from '@/lib/dates';
 import { openStoredFile } from '@/lib/files';
@@ -47,7 +47,7 @@ export default function ApplicationDetail() {
     return (
       <Screen>
         <Stack.Screen options={{ title: 'Postulación' }} />
-        <Empty icon="alert-circle-outline" title="No encontramos esta postulación" action={<Button title="Volver" onPress={() => router.navigate('/postulaciones')} />} />
+        <Empty icon="alert" title="No encontramos esta postulación" action={<Button title="Volver" onPress={() => router.navigate('/postulaciones')} />} />
       </Screen>
     );
   }
@@ -78,6 +78,7 @@ export default function ApplicationDetail() {
   const closed = STATUS[app.status].closed || app.status === 'rechazada';
 
   const info: [string, string | undefined][] = [
+    ['Rol', app.clinicalRole ? CLINICAL_ROLES[app.clinicalRole] : undefined],
     ['Fuente', SOURCES[app.source]],
     ['Fecha de postulación', app.appliedAt ? formatDate(app.appliedAt) : undefined],
     ['Ubicación', app.location],
@@ -103,7 +104,7 @@ export default function ApplicationDetail() {
               <StatusBadge status={app.status} />
               {app.priority === 1 && (
                 <Row style={{ gap: 4 }}>
-                  <Ionicons name="star" size={14} color={Colors.accent} />
+                  <Icon name="star" filled size={14} color={Colors.accent} />
                   <Muted style={{ fontSize: 12 }}>Prioridad alta</Muted>
                 </Row>
               )}
@@ -111,10 +112,10 @@ export default function ApplicationDetail() {
           </View>
         </Row>
         <Row wrap style={{ marginTop: 8 }}>
-          <Button small title="Editar" icon="create-outline" variant="outline" onPress={() => router.push({ pathname: '/postulacion/editar', params: { id: app.id } })} />
-          {app.jobUrl ? <Button small title="Ver oferta" icon="open-outline" variant="outline" onPress={() => Linking.openURL(app.jobUrl!)} /> : null}
-          {!closed ? <Button small title="Escribir seguimiento" icon="mail-outline" variant="outline" onPress={sendFollowUp} /> : null}
-          <Button small title="Eliminar" icon="trash-outline" variant="danger" onPress={remove} />
+          <Button small title="Editar" icon="edit" variant="outline" onPress={() => router.push({ pathname: '/postulacion/editar', params: { id: app.id } })} />
+          {app.jobUrl ? <Button small title="Ver oferta" icon="external" variant="outline" onPress={() => Linking.openURL(app.jobUrl!)} /> : null}
+          {!closed ? <Button small title="Escribir seguimiento" icon="mail" variant="outline" onPress={sendFollowUp} /> : null}
+          <Button small title="Eliminar" icon="trash" variant="danger" onPress={remove} />
         </Row>
       </Card>
 
@@ -148,13 +149,13 @@ export default function ApplicationDetail() {
             <H2>CV enviado</H2>
             {cv ? (
               <Row style={styles.cvBox}>
-                <Ionicons name="document-text" size={26} color={Colors.primary} />
+                <Icon name="file-text" size={26} color={Colors.primary} />
                 <View style={{ flex: 1 }}>
                   <Body style={{ fontFamily: Fonts.bodySemi }}>{cv.name}</Body>
                   <Muted style={{ fontSize: 12 }}>{[cv.targetRole, cv.language, cv.fileName].filter(Boolean).join(' · ') || 'Sin archivo adjunto'}</Muted>
                 </View>
-                {cv.fileUri ? <IconButton icon="download-outline" label="Abrir archivo" onPress={() => openStoredFile(cv.fileUri!, cv.fileName)} /> : null}
-                {cv.link ? <IconButton icon="open-outline" label="Abrir link" onPress={() => Linking.openURL(cv.link!)} /> : null}
+                {cv.fileUri ? <IconButton icon="download" label="Abrir archivo" onPress={() => openStoredFile(cv.fileUri!, cv.fileName)} /> : null}
+                {cv.link ? <IconButton icon="external" label="Abrir link" onPress={() => Linking.openURL(cv.link!)} /> : null}
               </Row>
             ) : (
               <Row wrap>
@@ -189,7 +190,7 @@ export default function ApplicationDetail() {
             <H2>Registrar actividad</H2>
             <Row wrap style={{ gap: 6 }}>
               {LOG_TYPES.map((t) => (
-                <Chip key={t} label={EVENT_TYPES[t].label} icon={EVENT_TYPES[t].icon as never} selected={logType === t} onPress={() => setLogType(t)} />
+                <Chip key={t} label={EVENT_TYPES[t].label} icon={EVENT_TYPES[t].icon} selected={logType === t} onPress={() => setLogType(t)} />
               ))}
             </Row>
             <Field
@@ -211,7 +212,7 @@ export default function ApplicationDetail() {
                 <Row key={e.id} style={{ alignItems: 'flex-start', gap: 12 }}>
                   <View style={{ alignItems: 'center' }}>
                     <View style={styles.tlIcon}>
-                      <Ionicons name={EVENT_TYPES[e.type].icon as never} size={15} color={Colors.primary} />
+                      <Icon name={EVENT_TYPES[e.type].icon} size={15} color={Colors.primary} />
                     </View>
                     {i < events.length - 1 && <View style={styles.tlLine} />}
                   </View>
