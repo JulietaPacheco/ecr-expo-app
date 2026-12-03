@@ -40,7 +40,11 @@ npm run lint
 npm run build:web  # genera /dist (sitio estático, SPA)
 ```
 
-Podés subir `dist/` a cualquier hosting estático (Netlify, Vercel, Cloudflare Pages, EAS Hosting) y configurar que todas las rutas apunten a `index.html`. Desde Chrome o Edge se puede **instalar como aplicación de escritorio** (ícono "Instalar" en la barra de direcciones), porque incluye un manifiesto web. Si más adelante hace falta un instalador `.exe` / `.dmg`, se puede envolver este mismo build con Electron o Tauri.
+Podés subir `dist/` a cualquier hosting estático (Netlify, Vercel, Cloudflare Pages, EAS Hosting) y configurar que todas las rutas apunten a `index.html`.
+
+**Publicar en Netlify:** creá una cuenta gratis (sin cuenta, Netlify borra el sitio al rato), corré `npm run build:web` y arrastrá la carpeta `dist` a https://app.netlify.com/drop. El archivo `public/_redirects` ya viene incluido, así que recargar páginas como `/tablero` funciona sin "Page not found". Para actualizar el sitio, volvé a generar `dist` y arrastrala en **Deploys**.
+
+Desde Chrome o Edge se puede **instalar como aplicación de escritorio** (ícono "Instalar" en la barra de direcciones), porque incluye un manifiesto web. Si más adelante hace falta un instalador `.exe` / `.dmg`, se puede envolver este mismo build con Electron o Tauri.
 
 ### App Store y Google Play
 
